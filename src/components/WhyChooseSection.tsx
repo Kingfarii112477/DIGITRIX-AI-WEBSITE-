@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Award,
   Compass,
@@ -7,6 +8,13 @@ import {
   Wallet,
 } from 'lucide-react';
 import { WHY_CHOOSE_ITEMS, type WhyChooseItem } from '../data/agencyData';
+import {
+  AGENCY_EASE,
+  CountUpNumber,
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from './motion/MotionPrimitives';
 
 function ValueIcon({ iconKey }: { iconKey: WhyChooseItem['iconKey'] }) {
   const iconClass = 'h-5 w-5';
@@ -27,13 +35,21 @@ function ValueIcon({ iconKey }: { iconKey: WhyChooseItem['iconKey'] }) {
 }
 
 export function WhyChooseSection() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="why-choose-us"
-      className="border-y border-[#E4EAF5] bg-[#F7F9FF] py-20 lg:py-24"
+      className="relative overflow-hidden border-y border-[#E4EAF5] bg-[#F7F9FF] py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+      {/* Subtle Floating Gradient Light */}
+      <div
+        aria-hidden="true"
+        className="animate-ambient-drift pointer-events-none absolute -top-24 right-10 h-80 w-80 rounded-full bg-[#176BFF]/8 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
             Why Choose Us
           </p>
@@ -44,33 +60,46 @@ export function WhyChooseSection() {
             Every engagement combines thoughtful creative craft with practical
             AI-assisted workflows so businesses get reliable, modern results.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_CHOOSE_ITEMS.map((item) => (
-            <div
-              key={item.number}
-              className="rounded-2xl border border-[#E4EAF5] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#176BFF]/35 sm:p-7"
-            >
-              <div className="flex items-center justify-between">
-                <div className="brand-gradient-subtle flex h-11 w-11 items-center justify-center rounded-xl text-[#176BFF]">
-                  <ValueIcon iconKey={item.iconKey} />
-                </div>
-                <span className="font-display text-sm font-bold text-[#64708A] tabular-nums">
-                  {item.number}
-                </span>
-              </div>
+        <StaggerGroup
+          staggerDelay={0.07}
+          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {WHY_CHOOSE_ITEMS.map((item) => {
+            const indexNum = Number(item.number);
+            return (
+              <StaggerItem key={item.number} className="flex">
+                <motion.div
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  transition={{ duration: 0.2, ease: AGENCY_EASE }}
+                  className="group relative w-full overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white p-6 transition-colors duration-200 hover:border-[#176BFF]/45 hover:shadow-md hover:shadow-[#176BFF]/6 sm:p-7"
+                >
+                  <div className="flex items-center justify-between">
+                    <motion.div
+                      whileHover={prefersReduced ? undefined : { scale: 1.08, rotate: -4 }}
+                      transition={{ duration: 0.18, ease: AGENCY_EASE }}
+                      className="brand-gradient-subtle flex h-11 w-11 items-center justify-center rounded-xl text-[#176BFF] transition-colors duration-200 group-hover:bg-[#176BFF] group-hover:text-white"
+                    >
+                      <ValueIcon iconKey={item.iconKey} />
+                    </motion.div>
+                    <span className="font-display text-sm font-bold text-[#64708A]">
+                      <CountUpNumber target={indexNum} padZero={2} durationMs={650} />
+                    </span>
+                  </div>
 
-              <h3 className="font-display mt-5 text-lg font-bold tracking-tight text-[#071638]">
-                {item.title}
-              </h3>
+                  <h3 className="font-display mt-5 text-lg font-bold tracking-tight text-[#071638]">
+                    {item.title}
+                  </h3>
 
-              <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
+                    {item.description}
+                  </p>
+                </motion.div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );

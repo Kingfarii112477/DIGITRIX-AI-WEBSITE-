@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Eye, X } from 'lucide-react';
 import {
   PORTFOLIO_CATEGORIES,
@@ -8,6 +9,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/agencyData';
 import { ImageWithFallback } from './ImageWithFallback';
+import { AGENCY_EASE, ScrollReveal } from './motion/MotionPrimitives';
 
 function BrandSpecimenVisual() {
   return (
@@ -71,6 +73,7 @@ export function PortfolioSection() {
   const [activeProject, setActiveProject] = useState<PortfolioItem | null>(
     null
   );
+  const prefersReduced = useReducedMotion();
 
   const filteredItems =
     selectedCategory === 'All'
@@ -91,26 +94,24 @@ export function PortfolioSection() {
   return (
     <section id="portfolio" className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
-              Portfolio Showcase
-            </p>
-            <h2 className="font-display mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-[#071638]">
-              Our Creative Work
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#64708A]">
-              Selected demonstration concepts showcasing our design, AI video
-              production, website engineering, and digital solution capabilities.
-            </p>
-          </div>
-        </div>
+        <ScrollReveal className="max-w-2xl">
+          <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
+            Portfolio Showcase
+          </p>
+          <h2 className="font-display mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-[#071638]">
+            Our Creative Work
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#64708A]">
+            Selected demonstration concepts showcasing our design, AI video
+            production, website engineering, and digital solution capabilities.
+          </p>
+        </ScrollReveal>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs with Sliding Active Background */}
         <div
           role="tablist"
           aria-label="Filter portfolio by category"
-          className="mt-8 flex flex-wrap gap-2 rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-1.5"
+          className="mt-8 flex flex-wrap gap-1.5 rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-1.5"
         >
           {PORTFOLIO_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category;
@@ -121,180 +122,240 @@ export function PortfolioSection() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF] sm:text-sm ${
+                className={`relative min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF] sm:text-sm ${
                   isSelected
-                    ? 'bg-white text-[#071638] shadow-xs ring-1 ring-[#E4EAF5]'
+                    ? 'text-[#071638]'
                     : 'text-[#64708A] hover:text-[#071638]'
                 }`}
               >
-                {category}
+                {isSelected && (
+                  <motion.span
+                    layoutId="portfolio-filter-active"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-white shadow-xs ring-1 ring-[#E4EAF5]"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((project) => (
-            <article
-              key={project.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#176BFF]/35"
-            >
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  aria-label={`Preview ${project.title}`}
-                  className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F9FF] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#176BFF]"
-                >
-                  {project.visualType === 'brand-specimen' ? (
-                    <BrandSpecimenVisual />
-                  ) : (
-                    <ImageWithFallback
-                      src={project.imageUrl}
-                      alt={`${project.title} — ${project.category} demonstration preview`}
-                      fallbackTitle={project.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  )}
-                </button>
+        {/* Animated Portfolio Gallery */}
+        <motion.div
+          layout={!prefersReduced}
+          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredItems.map((project, index) => (
+              <motion.article
+                key={project.id}
+                layout={!prefersReduced}
+                initial={
+                  prefersReduced
+                    ? { opacity: 1 }
+                    : { opacity: 0, scale: 0.96, y: 16 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.96, y: 12 }
+                }
+                transition={{
+                  duration: prefersReduced ? 0 : 0.42,
+                  delay: prefersReduced ? 0 : index * 0.05,
+                  ease: AGENCY_EASE,
+                }}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#176BFF]/40 hover:shadow-lg hover:shadow-[#071638]/6"
+              >
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    aria-label={`Preview ${project.title}`}
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F9FF] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#176BFF]"
+                  >
+                    {project.visualType === 'brand-specimen' ? (
+                      <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                        <BrandSpecimenVisual />
+                      </div>
+                    ) : (
+                      <ImageWithFallback
+                        src={project.imageUrl}
+                        alt={`${project.title} — ${project.category} demonstration preview`}
+                        fallbackTitle={project.title}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                      />
+                    )}
 
-                <div className="p-6">
-                  {/* Unboxed Metadata (Zero-Pill Rule) */}
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
-                    <span className="font-semibold text-[#176BFF]">
-                      {project.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.conceptLabel}</span>
+                    {/* Subtle Hover Scrim Overlay */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#071638]/75 via-[#071638]/20 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                        <Eye className="h-3.5 w-3.5 text-[#16C8F5]" />
+                        <span>Open Concept Preview</span>
+                      </span>
+                    </div>
+                  </button>
+
+                  <div className="p-6">
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
+                      <span className="font-semibold text-[#176BFF]">
+                        {project.category}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.conceptLabel}</span>
+                    </div>
+
+                    <h3 className="font-display mt-2.5 text-lg font-bold tracking-tight text-[#071638]">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
+                      {project.summary}
+                    </p>
                   </div>
-
-                  <h3 className="font-display mt-2.5 text-lg font-bold tracking-tight text-[#071638]">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
-                    {project.summary}
-                  </p>
                 </div>
-              </div>
 
-              <div className="border-t border-[#E4EAF5] px-6 py-4">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="inline-flex min-h-[36px] items-center gap-2 text-sm font-semibold text-[#071638] transition-colors hover:text-[#176BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
-                >
-                  <Eye className="h-4 w-4 text-[#176BFF]" aria-hidden="true" />
-                  <span>Preview Concept</span>
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="border-t border-[#E4EAF5] px-6 py-4">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    className="inline-flex min-h-[36px] items-center gap-2 text-sm font-semibold text-[#071638] transition-colors hover:text-[#176BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
+                  >
+                    <Eye className="h-4 w-4 text-[#176BFF]" aria-hidden="true" />
+                    <span>Preview Concept</span>
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
-      {/* Project Preview Modal */}
-      {activeProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="portfolio-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071638]/65 p-4 backdrop-blur-xs"
-          onClick={() => setActiveProject(null)}
-        >
-          <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E4EAF5] bg-white shadow-xl"
-            onClick={(event) => event.stopPropagation()}
+      {/* Smooth Animated Project Preview Modal */}
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="portfolio-modal-title"
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#071638]/70 p-4 backdrop-blur-xs"
+            onClick={() => setActiveProject(null)}
           >
-            <div className="flex items-center justify-between border-b border-[#E4EAF5] px-6 py-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
-                <span className="font-semibold text-[#176BFF]">
-                  {activeProject.category}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{activeProject.conceptLabel}</span>
-              </div>
-              <button
-                type="button"
-                aria-label="Close concept preview"
-                onClick={() => setActiveProject(null)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4EAF5] text-[#101B3C] transition-colors hover:bg-[#F7F9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="aspect-[16/10] w-full overflow-hidden bg-[#F7F9FF]">
-              {activeProject.visualType === 'brand-specimen' ? (
-                <BrandSpecimenVisual />
-              ) : (
-                <ImageWithFallback
-                  src={activeProject.imageUrl}
-                  alt={`${activeProject.title} full concept preview`}
-                  fallbackTitle={activeProject.title}
-                  lazy={false}
-                  className="h-full w-full object-cover"
-                />
-              )}
-            </div>
-
-            <div className="p-6 sm:p-8">
-              <h3
-                id="portfolio-modal-title"
-                className="font-display text-2xl font-bold tracking-tight text-[#071638]"
-              >
-                {activeProject.title}
-              </h3>
-
-              <p className="mt-3 text-base leading-relaxed text-[#64708A]">
-                {activeProject.fullDescription}
-              </p>
-
-              <div className="mt-6 border-t border-[#E4EAF5] pt-5">
-                <p className="text-xs font-semibold tracking-wider text-[#071638] uppercase">
-                  Included Scope Highlights
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {activeProject.scopeHighlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-center gap-2.5 text-sm text-[#101B3C]"
-                    >
-                      <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-[#176BFF]"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-[#E4EAF5] pt-5">
+            <motion.div
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { opacity: 0, scale: 0.94, y: 16 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 10 }
+              }
+              transition={{ duration: 0.26, ease: AGENCY_EASE }}
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E4EAF5] bg-white shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-[#E4EAF5] px-6 py-4">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
+                  <span className="font-semibold text-[#176BFF]">
+                    {activeProject.category}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{activeProject.conceptLabel}</span>
+                </div>
                 <button
                   type="button"
+                  aria-label="Close concept preview"
                   onClick={() => setActiveProject(null)}
-                  className="min-h-[42px] rounded-lg border border-[#E4EAF5] px-4 py-2 text-sm font-semibold text-[#101B3C] transition-colors hover:bg-[#F7F9FF]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4EAF5] text-[#101B3C] transition-colors hover:bg-[#F7F9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
                 >
-                  Close
+                  <X className="h-5 w-5" aria-hidden="true" />
                 </button>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Hello DIGITRIX AI, I saw your "${activeProject.title}" demonstration concept (${activeProject.category}) and would like to discuss a similar project.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="brand-gradient inline-flex min-h-[42px] items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-95"
-                >
-                  <span>Request Similar Project</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#F7F9FF]">
+                {activeProject.visualType === 'brand-specimen' ? (
+                  <BrandSpecimenVisual />
+                ) : (
+                  <ImageWithFallback
+                    src={activeProject.imageUrl}
+                    alt={`${activeProject.title} full concept preview`}
+                    fallbackTitle={activeProject.title}
+                    lazy={false}
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <h3
+                  id="portfolio-modal-title"
+                  className="font-display text-2xl font-bold tracking-tight text-[#071638]"
+                >
+                  {activeProject.title}
+                </h3>
+
+                <p className="mt-3 text-base leading-relaxed text-[#64708A]">
+                  {activeProject.fullDescription}
+                </p>
+
+                <div className="mt-6 border-t border-[#E4EAF5] pt-5">
+                  <p className="text-xs font-semibold tracking-wider text-[#071638] uppercase">
+                    Included Scope Highlights
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {activeProject.scopeHighlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-center gap-2.5 text-sm text-[#101B3C]"
+                      >
+                        <CheckCircle2
+                          className="h-4 w-4 shrink-0 text-[#176BFF]"
+                          aria-hidden="true"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-[#E4EAF5] pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(null)}
+                    className="min-h-[42px] rounded-lg border border-[#E4EAF5] px-4 py-2 text-sm font-semibold text-[#101B3C] transition-colors hover:bg-[#F7F9FF]"
+                  >
+                    Close
+                  </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello DIGITRIX AI, I saw your "${activeProject.title}" demonstration concept (${activeProject.category}) and would like to discuss a similar project.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="brand-gradient inline-flex min-h-[42px] items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+                  >
+                    <span>Request Similar Project</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

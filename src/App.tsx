@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { BackToTop } from './components/BackToTop';
 import { ContactSection } from './components/ContactSection';
@@ -16,28 +17,30 @@ import { WhyChooseSection } from './components/WhyChooseSection';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#F7F9FF] text-[#101B3C]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#071638] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Skip to main content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F7F9FF] text-[#101B3C]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#071638] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
 
-      <Navbar />
+        <Navbar />
 
-      <main id="main-content">
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <PortfolioSection />
-        <WhyChooseSection />
-        <PricingSection />
-        <ContactSection />
-      </main>
+        <main id="main-content">
+          <HeroSection />
+          <AboutSection />
+          <ServicesSection />
+          <PortfolioSection />
+          <WhyChooseSection />
+          <PricingSection />
+          <ContactSection />
+        </main>
 
-      <Footer />
-      <BackToTop />
-    </div>
+        <Footer />
+        <BackToTop />
+      </div>
+    </MotionConfig>
   );
 }

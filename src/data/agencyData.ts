@@ -331,6 +331,7 @@ export interface PricingPackage {
   name: string;
   subtitle: string;
   price: string;
+  numericPrice: number;
   featured?: boolean;
   includes: string[];
   whatsappMessage: string;
@@ -342,6 +343,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Starter Package',
     subtitle: '12 Social Media Designs',
     price: 'PKR 4,000',
+    numericPrice: 4000,
     includes: [
       '12 custom social media post designs',
       'Consistent brand color & typography styling',
@@ -356,6 +358,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Growth Package',
     subtitle: '12 Designs + 4 Reels',
     price: 'PKR 8,000',
+    numericPrice: 8000,
     featured: true,
     includes: [
       '12 custom social media post designs',
@@ -371,6 +374,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Premium Package',
     subtitle: '15 Designs + 8 Reels',
     price: 'PKR 12,000',
+    numericPrice: 12000,
     includes: [
       '15 custom social media post designs',
       '8 AI-assisted promotional reels',
@@ -385,6 +389,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Website Package',
     subtitle: 'One-Page Business Website',
     price: 'PKR 7,000',
+    numericPrice: 7000,
     includes: [
       'Responsive one-page business website',
       'Mobile-friendly modern layout',
@@ -399,6 +404,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Business Pro',
     subtitle: 'Website + Social Media Package',
     price: 'PKR 15,000',
+    numericPrice: 15000,
     includes: [
       'One-page responsive business website',
       'Social media starter design suite',
