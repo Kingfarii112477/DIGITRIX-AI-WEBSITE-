@@ -14,11 +14,14 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { PricingSection } from './components/PricingSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WhyChooseSection } from './components/WhyChooseSection';
+import { ScrollProgressBeam } from './components/motion/MotionPrimitives';
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F7F9FF] text-[#101B3C]">
+        <ScrollProgressBeam />
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#071638] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

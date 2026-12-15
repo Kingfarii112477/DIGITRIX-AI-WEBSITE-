@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
@@ -18,7 +18,8 @@ import {
 import {
   AGENCY_EASE,
   MagneticWrapper,
-  ScrollReveal,
+  ParallaxLayer,
+  Perspective3DReveal,
 } from './motion/MotionPrimitives';
 
 interface FormErrors {
@@ -35,6 +36,7 @@ const SERVICE_OPTIONS = [
 ];
 
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState(SERVICES[0].title);
@@ -111,16 +113,20 @@ export function ContactSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className="relative overflow-hidden border-t border-[#E4EAF5] bg-[#F7F9FF] py-20 lg:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -left-20 bottom-10 h-80 w-80 rounded-full bg-[#7546EF]/8 blur-3xl"
-      />
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[-40, 40]}
+        className="pointer-events-none absolute -left-20 bottom-10"
+      >
+        <div className="h-80 w-80 rounded-full bg-[#7546EF]/9 blur-3xl" />
+      </ParallaxLayer>
 
       <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
+        <Perspective3DReveal direction="flip" className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
             Contact Us
           </p>
@@ -131,11 +137,15 @@ export function ContactSection() {
             Share your requirements below to start a structured WhatsApp
             conversation directly with {BRAND.founder}.
           </p>
-        </ScrollReveal>
+        </Perspective3DReveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Official Direct Contact Card */}
-          <ScrollReveal delay={0.08} className="lg:col-span-5">
+          {/* Official Direct Contact Card — 3D Left Reveal */}
+          <Perspective3DReveal
+            direction="left"
+            delay={0.08}
+            className="lg:col-span-5"
+          >
             <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E4EAF5] bg-white p-7 shadow-xs transition-shadow duration-200 hover:shadow-md sm:p-8">
               <div>
                 <h3 className="font-display text-xl font-bold text-[#071638]">
@@ -239,10 +249,14 @@ export function ContactSection() {
                 </MagneticWrapper>
               </div>
             </div>
-          </ScrollReveal>
+          </Perspective3DReveal>
 
-          {/* Validated WhatsApp-Based Inquiry Form */}
-          <ScrollReveal delay={0.16} className="lg:col-span-7">
+          {/* Validated WhatsApp-Based Inquiry Form — 3D Right Reveal */}
+          <Perspective3DReveal
+            direction="right"
+            delay={0.14}
+            className="lg:col-span-7"
+          >
             <div className="rounded-2xl border border-[#E4EAF5] bg-white p-7 shadow-xs sm:p-8">
               <h3 className="font-display text-xl font-bold text-[#071638]">
                 Project Inquiry Form
@@ -286,7 +300,11 @@ export function ContactSection() {
                       {errors.name && (
                         <motion.p
                           id="contact-name-error"
-                          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                          initial={
+                            prefersReduced
+                              ? { opacity: 1 }
+                              : { opacity: 0, y: -4 }
+                          }
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.16 }}
@@ -334,7 +352,11 @@ export function ContactSection() {
                       {errors.email && (
                         <motion.p
                           id="contact-email-error"
-                          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                          initial={
+                            prefersReduced
+                              ? { opacity: 1 }
+                              : { opacity: 0, y: -4 }
+                          }
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.16 }}
@@ -411,7 +433,11 @@ export function ContactSection() {
                     {errors.message && (
                       <motion.p
                         id="contact-message-error"
-                        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                        initial={
+                          prefersReduced
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: -4 }
+                        }
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.16 }}
@@ -444,7 +470,9 @@ export function ContactSection() {
                   <motion.div
                     role="status"
                     aria-live="polite"
-                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                    initial={
+                      prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }
+                    }
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.25, ease: AGENCY_EASE }}
@@ -482,7 +510,7 @@ export function ContactSection() {
                 )}
               </AnimatePresence>
             </div>
-          </ScrollReveal>
+          </Perspective3DReveal>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -11,9 +12,8 @@ import {
 import { SERVICES, type ServiceItem, buildWhatsAppUrl } from '../data/agencyData';
 import {
   AGENCY_EASE,
-  ScrollReveal,
-  StaggerGroup,
-  StaggerItem,
+  ParallaxLayer,
+  Perspective3DReveal,
   TiltCard,
 } from './motion/MotionPrimitives';
 
@@ -34,25 +34,33 @@ function ServiceIcon({ iconKey }: { iconKey: ServiceItem['iconKey'] }) {
 }
 
 export function ServicesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="relative overflow-hidden border-y border-[#E4EAF5] bg-[#F7F9FF] py-20 lg:py-24"
     >
-      {/* Animated Ambient Gradient Backdrop */}
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -left-24 top-20 h-96 w-96 rounded-full bg-[#16C8F5]/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#7546EF]/10 blur-3xl"
-      />
+      {/* Multi-Speed Scroll Parallax Ambient Gradient Layers */}
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[-55, 55]}
+        className="pointer-events-none absolute -left-24 top-20"
+      >
+        <div className="h-96 w-96 rounded-full bg-[#16C8F5]/11 blur-3xl" />
+      </ParallaxLayer>
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[55, -55]}
+        className="pointer-events-none absolute -right-24 bottom-12"
+      >
+        <div className="h-96 w-96 rounded-full bg-[#7546EF]/11 blur-3xl" />
+      </ParallaxLayer>
 
       <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
+        <Perspective3DReveal direction="flip" className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
             Our Services
           </p>
@@ -64,33 +72,52 @@ export function ServicesSection() {
             websites and business workflows, every service is structured for
             clarity and measurable execution.
           </p>
-        </ScrollReveal>
+        </Perspective3DReveal>
 
-        {/* Sequential Staggered Bento Grid: 2 Top + 3 Bottom */}
-        <StaggerGroup staggerDelay={0.08} className="mt-12 grid gap-6 md:grid-cols-6">
+        {/* Choreographed 3D Perspective Reveal Bento Grid */}
+        <div className="mt-12 grid gap-6 md:grid-cols-6">
           {SERVICES.map((service, index) => {
             const isTopRow = index < 2;
             const colSpanClass = isTopRow ? 'md:col-span-3' : 'md:col-span-2';
+            const revealDirection =
+              index === 0 ? 'left' : index === 1 ? 'right' : 'flip';
             const whatsappHref = buildWhatsAppUrl(service.whatsappMessage);
 
             return (
-              <StaggerItem key={service.id} className={`flex ${colSpanClass}`}>
+              <Perspective3DReveal
+                key={service.id}
+                direction={revealDirection}
+                delay={index * 0.08}
+                className={`flex ${colSpanClass}`}
+              >
                 <TiltCard
-                  maxTilt={4}
-                  glowColor="rgba(23, 107, 255, 0.12)"
+                  maxTilt={6}
+                  glowColor="rgba(23, 107, 255, 0.14)"
                   className="flex w-full rounded-2xl"
                 >
-                  <article className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white p-6 transition-all duration-200 hover:border-[#176BFF]/50 hover:shadow-lg hover:shadow-[#176BFF]/8 sm:p-7">
-                    {/* Subtle Top Gradient Accent Line on Hover */}
+                  <article
+                    style={{ transformStyle: 'preserve-3d' }}
+                    className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white p-6 transition-all duration-200 hover:border-[#176BFF]/55 hover:shadow-xl hover:shadow-[#176BFF]/10 sm:p-7"
+                  >
                     <div
                       aria-hidden="true"
                       className="brand-gradient pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
                     />
 
-                    <div>
+                    <div
+                      style={
+                        prefersReduced
+                          ? undefined
+                          : { transform: 'translateZ(18px)' }
+                      }
+                    >
                       <div className="flex items-center justify-between gap-4">
                         <motion.div
-                          whileHover={prefersReduced ? undefined : { rotate: 6, scale: 1.06 }}
+                          whileHover={
+                            prefersReduced
+                              ? undefined
+                              : { rotate: 8, scale: 1.08 }
+                          }
                           transition={{ duration: 0.2, ease: AGENCY_EASE }}
                           className="brand-gradient-subtle flex h-11 w-11 items-center justify-center rounded-xl text-[#176BFF] transition-colors duration-200 group-hover:bg-[#176BFF] group-hover:text-white"
                         >
@@ -125,12 +152,19 @@ export function ServicesSection() {
                       </ul>
                     </div>
 
-                    <div className="mt-7 border-t border-[#E4EAF5] pt-5">
+                    <div
+                      style={
+                        prefersReduced
+                          ? undefined
+                          : { transform: 'translateZ(20px)' }
+                      }
+                      className="mt-7 border-t border-[#E4EAF5] pt-5"
+                    >
                       <motion.a
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                        whileTap={prefersReduced ? undefined : { scale: 0.975 }}
                         className="group/btn inline-flex min-h-[42px] w-full items-center justify-between rounded-lg border border-[#E4EAF5] bg-[#F7F9FF] px-4 py-2 text-sm font-semibold text-[#071638] transition-colors duration-150 hover:border-[#176BFF] hover:bg-[#176BFF] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
                       >
                         <span>Inquire About {service.shortTitle}</span>
@@ -142,10 +176,10 @@ export function ServicesSection() {
                     </div>
                   </article>
                 </TiltCard>
-              </StaggerItem>
+              </Perspective3DReveal>
             );
           })}
-        </StaggerGroup>
+        </div>
       </div>
     </section>
   );

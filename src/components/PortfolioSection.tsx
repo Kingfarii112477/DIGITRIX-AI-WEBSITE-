@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Eye, X } from 'lucide-react';
 import {
@@ -9,7 +9,13 @@ import {
   buildWhatsAppUrl,
 } from '../data/agencyData';
 import { ImageWithFallback } from './ImageWithFallback';
-import { AGENCY_EASE, ScrollReveal } from './motion/MotionPrimitives';
+import {
+  AGENCY_EASE,
+  DepthImageReveal,
+  ParallaxLayer,
+  Perspective3DReveal,
+  TiltCard,
+} from './motion/MotionPrimitives';
 
 function BrandSpecimenVisual() {
   return (
@@ -68,6 +74,7 @@ function BrandSpecimenVisual() {
 }
 
 export function PortfolioSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [selectedCategory, setSelectedCategory] =
     useState<PortfolioCategory>('All');
   const [activeProject, setActiveProject] = useState<PortfolioItem | null>(
@@ -92,9 +99,22 @@ export function PortfolioSection() {
   }, [activeProject]);
 
   return (
-    <section id="portfolio" className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
+    <section
+      ref={sectionRef}
+      id="portfolio"
+      className="relative overflow-hidden bg-white py-20 lg:py-24"
+    >
+      {/* Subtle Scroll Parallax Ambient Lighting */}
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[-45, 45]}
+        className="pointer-events-none absolute -right-24 top-24"
+      >
+        <div className="h-80 w-80 rounded-full bg-[#176BFF]/6 blur-3xl" />
+      </ParallaxLayer>
+
+      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <Perspective3DReveal direction="flip" className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
             Portfolio Showcase
           </p>
@@ -105,7 +125,7 @@ export function PortfolioSection() {
             Selected demonstration concepts showcasing our design, AI video
             production, website engineering, and digital solution capabilities.
           </p>
-        </ScrollReveal>
+        </Perspective3DReveal>
 
         {/* Category Filter Tabs with Sliding Active Background */}
         <div
@@ -142,102 +162,136 @@ export function PortfolioSection() {
           })}
         </div>
 
-        {/* Animated Portfolio Gallery */}
+        {/* 3D Animated Portfolio Gallery */}
         <motion.div
           layout={!prefersReduced}
           className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((project, index) => (
-              <motion.article
+              <motion.div
                 key={project.id}
                 layout={!prefersReduced}
                 initial={
                   prefersReduced
                     ? { opacity: 1 }
-                    : { opacity: 0, scale: 0.96, y: 16 }
+                    : { opacity: 0, scale: 0.93, rotateX: 14, y: 24 }
                 }
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
                 exit={
                   prefersReduced
                     ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.96, y: 12 }
+                    : { opacity: 0, scale: 0.94, rotateX: -8, y: 12 }
                 }
                 transition={{
-                  duration: prefersReduced ? 0 : 0.42,
-                  delay: prefersReduced ? 0 : index * 0.05,
+                  duration: prefersReduced ? 0 : 0.56,
+                  delay: prefersReduced ? 0 : index * 0.06,
                   ease: AGENCY_EASE,
                 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#176BFF]/40 hover:shadow-lg hover:shadow-[#071638]/6"
+                style={{ transformPerspective: 1050 }}
+                className="flex"
               >
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    aria-label={`Preview ${project.title}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F9FF] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#176BFF]"
+                <TiltCard
+                  maxTilt={5.5}
+                  glowColor="rgba(23, 107, 255, 0.13)"
+                  className="flex w-full rounded-2xl"
+                >
+                  <article
+                    style={{ transformStyle: 'preserve-3d' }}
+                    className="group flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white transition-all duration-200 hover:border-[#176BFF]/45 hover:shadow-xl hover:shadow-[#071638]/8"
                   >
-                    {project.visualType === 'brand-specimen' ? (
-                      <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                        <BrandSpecimenVisual />
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        aria-label={`Preview ${project.title}`}
+                        className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F9FF] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#176BFF]"
+                      >
+                        <DepthImageReveal
+                          delay={index * 0.05}
+                          className="h-full w-full"
+                        >
+                          {project.visualType === 'brand-specimen' ? (
+                            <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.05]">
+                              <BrandSpecimenVisual />
+                            </div>
+                          ) : (
+                            <ImageWithFallback
+                              src={project.imageUrl}
+                              alt={`${project.title} — ${project.category} demonstration preview`}
+                              fallbackTitle={project.title}
+                              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                            />
+                          )}
+                        </DepthImageReveal>
+
+                        {/* Hover Scrim Overlay */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#071638]/75 via-[#071638]/20 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        >
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <Eye className="h-3.5 w-3.5 text-[#16C8F5]" />
+                            <span>Open Concept Preview</span>
+                          </span>
+                        </div>
+                      </button>
+
+                      <div
+                        style={
+                          prefersReduced
+                            ? undefined
+                            : { transform: 'translateZ(14px)' }
+                        }
+                        className="p-6"
+                      >
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
+                          <span className="font-semibold text-[#176BFF]">
+                            {project.category}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{project.conceptLabel}</span>
+                        </div>
+
+                        <h3 className="font-display mt-2.5 text-lg font-bold tracking-tight text-[#071638]">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
+                          {project.summary}
+                        </p>
                       </div>
-                    ) : (
-                      <ImageWithFallback
-                        src={project.imageUrl}
-                        alt={`${project.title} — ${project.category} demonstration preview`}
-                        fallbackTitle={project.title}
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-                      />
-                    )}
+                    </div>
 
-                    {/* Subtle Hover Scrim Overlay */}
                     <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-[#071638]/75 via-[#071638]/20 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                      style={
+                        prefersReduced
+                          ? undefined
+                          : { transform: 'translateZ(16px)' }
+                      }
+                      className="border-t border-[#E4EAF5] px-6 py-4"
                     >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
-                        <Eye className="h-3.5 w-3.5 text-[#16C8F5]" />
-                        <span>Open Concept Preview</span>
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        className="inline-flex min-h-[36px] items-center gap-2 text-sm font-semibold text-[#071638] transition-colors hover:text-[#176BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
+                      >
+                        <Eye
+                          className="h-4 w-4 text-[#176BFF]"
+                          aria-hidden="true"
+                        />
+                        <span>Preview Concept</span>
+                      </button>
                     </div>
-                  </button>
-
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#64708A]">
-                      <span className="font-semibold text-[#176BFF]">
-                        {project.category}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.conceptLabel}</span>
-                    </div>
-
-                    <h3 className="font-display mt-2.5 text-lg font-bold tracking-tight text-[#071638]">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-[#64708A]">
-                      {project.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-[#E4EAF5] px-6 py-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="inline-flex min-h-[36px] items-center gap-2 text-sm font-semibold text-[#071638] transition-colors hover:text-[#176BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
-                  >
-                    <Eye className="h-4 w-4 text-[#176BFF]" aria-hidden="true" />
-                    <span>Preview Concept</span>
-                  </button>
-                </div>
-              </motion.article>
+                  </article>
+                </TiltCard>
+              </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
-      {/* Smooth Animated Project Preview Modal */}
+      {/* Smooth 3D Animated Project Preview Modal */}
       <AnimatePresence>
         {activeProject && (
           <motion.div
@@ -247,23 +301,24 @@ export function PortfolioSection() {
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#071638]/70 p-4 backdrop-blur-xs"
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#071638]/72 p-4 backdrop-blur-xs"
             onClick={() => setActiveProject(null)}
           >
             <motion.div
               initial={
                 prefersReduced
                   ? { opacity: 1 }
-                  : { opacity: 0, scale: 0.94, y: 16 }
+                  : { opacity: 0, scale: 0.9, rotateX: 12, y: 22 }
               }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
               exit={
                 prefersReduced
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.96, y: 10 }
+                  : { opacity: 0, scale: 0.94, rotateX: -8, y: 12 }
               }
-              transition={{ duration: 0.26, ease: AGENCY_EASE }}
+              transition={{ duration: 0.32, ease: AGENCY_EASE }}
+              style={{ transformPerspective: 1200 }}
               className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E4EAF5] bg-white shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >

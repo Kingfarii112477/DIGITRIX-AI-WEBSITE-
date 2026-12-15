@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import {
@@ -10,13 +11,15 @@ import {
 import {
   AGENCY_EASE,
   CountUpNumber,
-  ScrollReveal,
+  ParallaxLayer,
+  Perspective3DReveal,
   StaggerGroup,
   StaggerItem,
   TiltCard,
 } from './motion/MotionPrimitives';
 
 export function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
   const founderWhatsAppUrl = buildWhatsAppUrl(
     'Hello Muhammad Farooq, I would like to connect regarding DIGITRIX AI digital services.'
@@ -24,27 +27,41 @@ export function AboutSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative overflow-hidden bg-white py-20 lg:py-24"
     >
-      {/* Subtle Background Motion Ring */}
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-[#176BFF]/6 blur-3xl"
-      />
+      {/* Multi-Speed Scroll Parallax Ambient Backdrop */}
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[-48, 48]}
+        rotateRange={[-16, 16]}
+        className="pointer-events-none absolute -right-24 top-12"
+      >
+        <div className="h-80 w-80 rounded-full bg-[#176BFF]/7 blur-3xl" />
+      </ParallaxLayer>
+
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[36, -36]}
+        rotateRange={[0, 28]}
+        className="pointer-events-none absolute -left-20 bottom-10 hidden lg:block"
+      >
+        <div className="h-36 w-36 rounded-3xl border border-[#7546EF]/15 bg-[#F7F9FF]/60" />
+      </ParallaxLayer>
 
       <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Agency Mission Copy with Staggered Entrance */}
+          {/* Agency Mission Copy with 3D Perspective Reveal */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <ScrollReveal>
+            <Perspective3DReveal direction="left">
               <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
                 About DIGITRIX AI
               </p>
               <h2 className="font-display mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-[#071638]">
                 Innovative Solutions for a Smarter Tomorrow.
               </h2>
-            </ScrollReveal>
+            </Perspective3DReveal>
 
             <StaggerGroup
               staggerDelay={0.1}
@@ -71,66 +88,91 @@ export function AboutSection() {
               </StaggerItem>
             </StaggerGroup>
 
-            {/* Real Scope & Structure Counters (Strictly Grounded in Actual Agency Offerings) */}
+            {/* Real Scope & Structure Counters with 3D Cards */}
             <StaggerGroup
-              staggerDelay={0.08}
+              staggerDelay={0.09}
               className="mt-9 grid grid-cols-3 gap-4 border-t border-[#E4EAF5] pt-7"
             >
               <StaggerItem>
-                <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/40">
-                  <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
-                    <CountUpNumber target={SERVICES.length} padZero={2} />
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
-                    Core Services
-                  </p>
-                </div>
+                <TiltCard maxTilt={5} className="rounded-xl">
+                  <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/45">
+                    <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
+                      <CountUpNumber target={SERVICES.length} padZero={2} />
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
+                      Core Services
+                    </p>
+                  </div>
+                </TiltCard>
               </StaggerItem>
               <StaggerItem>
-                <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/40">
-                  <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
-                    <CountUpNumber target={PRICING_PACKAGES.length} padZero={2} />
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
-                    Service Packages
-                  </p>
-                </div>
+                <TiltCard maxTilt={5} className="rounded-xl">
+                  <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/45">
+                    <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
+                      <CountUpNumber target={PRICING_PACKAGES.length} padZero={2} />
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
+                      Service Packages
+                    </p>
+                  </div>
+                </TiltCard>
               </StaggerItem>
               <StaggerItem>
-                <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/40">
-                  <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
-                    <CountUpNumber target={WHY_CHOOSE_ITEMS.length} padZero={2} />
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
-                    Agency Principles
-                  </p>
-                </div>
+                <TiltCard maxTilt={5} className="rounded-xl">
+                  <div className="rounded-xl border border-[#E4EAF5] bg-[#F7F9FF] p-4 transition-colors duration-200 hover:border-[#176BFF]/45">
+                    <p className="font-display text-2xl font-extrabold text-[#071638] sm:text-3xl">
+                      <CountUpNumber target={WHY_CHOOSE_ITEMS.length} padZero={2} />
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#64708A] sm:text-sm">
+                      Agency Principles
+                    </p>
+                  </div>
+                </TiltCard>
               </StaggerItem>
             </StaggerGroup>
           </div>
 
-          {/* Founder & CEO Executive Profile Card */}
-          <ScrollReveal delay={0.14} className="lg:col-span-5">
+          {/* Founder & CEO Executive Profile Card with 3D Side Reveal & Parallax Depth */}
+          <Perspective3DReveal
+            direction="right"
+            delay={0.12}
+            className="lg:col-span-5"
+          >
             <TiltCard
-              maxTilt={3.5}
-              glowColor="rgba(117, 70, 239, 0.1)"
+              maxTilt={5.5}
+              glowColor="rgba(117, 70, 239, 0.14)"
               className="h-full rounded-2xl"
             >
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-7 shadow-xs transition-shadow duration-200 hover:shadow-md sm:p-8">
-                {/* Floating Decorative Tech Accent */}
-                <div
-                  aria-hidden="true"
-                  className="animate-float-gentle pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full border border-[#176BFF]/15 bg-gradient-to-br from-[#176BFF]/6 to-[#7546EF]/6"
-                />
+              <div
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-7 shadow-xs transition-shadow duration-200 hover:shadow-lg hover:shadow-[#071638]/6 sm:p-8"
+              >
+                <ParallaxLayer
+                  targetRef={sectionRef}
+                  yRange={[20, -20]}
+                  rotateRange={[-8, 12]}
+                  className="pointer-events-none absolute -right-10 -top-10"
+                >
+                  <div className="h-40 w-40 rounded-full border border-[#176BFF]/20 bg-gradient-to-br from-[#176BFF]/8 to-[#7546EF]/8" />
+                </ParallaxLayer>
 
-                <div className="relative">
+                <div
+                  style={
+                    prefersReduced ? undefined : { transform: 'translateZ(18px)' }
+                  }
+                  className="relative"
+                >
                   <div className="flex items-center justify-between gap-4 border-b border-[#E4EAF5] pb-6">
                     <div className="flex items-center gap-4">
                       <motion.div
-                        initial={prefersReduced ? { opacity: 1 } : { scale: 0.9, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
+                        initial={
+                          prefersReduced
+                            ? { opacity: 1 }
+                            : { scale: 0.85, rotateY: -20, opacity: 0 }
+                        }
+                        whileInView={{ scale: 1, rotateY: 0, opacity: 1 }}
                         viewport={{ once: true, amount: 0.4 }}
-                        transition={{ duration: 0.5, ease: AGENCY_EASE }}
+                        transition={{ duration: 0.58, ease: AGENCY_EASE }}
                         className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#E4EAF5] bg-white p-2.5 shadow-xs"
                       >
                         <img
@@ -176,13 +218,18 @@ export function AboutSection() {
                   </div>
                 </div>
 
-                <div className="relative mt-8 border-t border-[#E4EAF5] pt-6">
+                <div
+                  style={
+                    prefersReduced ? undefined : { transform: 'translateZ(20px)' }
+                  }
+                  className="relative mt-8 border-t border-[#E4EAF5] pt-6"
+                >
                   <motion.a
                     href={founderWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={prefersReduced ? undefined : { scale: 1.015 }}
-                    whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                    whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                    whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                     transition={{ duration: 0.16, ease: AGENCY_EASE }}
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#E4EAF5] bg-white px-5 py-2.5 text-sm font-semibold text-[#071638] transition-colors duration-150 hover:border-[#176BFF] hover:text-[#176BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
                   >
@@ -192,7 +239,7 @@ export function AboutSection() {
                 </div>
               </div>
             </TiltCard>
-          </ScrollReveal>
+          </Perspective3DReveal>
         </div>
       </div>
     </section>

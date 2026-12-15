@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MapPin, Phone } from 'lucide-react';
 import {
@@ -6,7 +7,11 @@ import {
   SERVICES,
   buildWhatsAppUrl,
 } from '../data/agencyData';
-import { AGENCY_EASE, ScrollReveal } from './motion/MotionPrimitives';
+import {
+  AGENCY_EASE,
+  ParallaxLayer,
+  Perspective3DReveal,
+} from './motion/MotionPrimitives';
 
 const FOOTER_PARTICLES = [
   { id: 'fp1', top: '18%', left: '14%', size: 'h-1.5 w-1.5', color: 'bg-[#16C8F5]', delay: '0s' },
@@ -15,19 +20,29 @@ const FOOTER_PARTICLES = [
 ];
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
   return (
-    <footer className="relative overflow-hidden bg-[#071638] text-slate-300">
-      {/* Subtle Animated Decorative Gradient Lighting */}
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#176BFF]/14 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -bottom-24 right-12 h-72 w-72 rounded-full bg-[#7546EF]/14 blur-3xl"
-      />
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden bg-[#071638] text-slate-300"
+    >
+      {/* Scroll-Driven Parallax Ambient Lighting */}
+      <ParallaxLayer
+        targetRef={footerRef}
+        yRange={[-30, 20]}
+        className="pointer-events-none absolute -top-24 left-1/4"
+      >
+        <div className="h-72 w-72 rounded-full bg-[#176BFF]/16 blur-3xl" />
+      </ParallaxLayer>
+      <ParallaxLayer
+        targetRef={footerRef}
+        yRange={[25, -25]}
+        className="pointer-events-none absolute -bottom-24 right-12"
+      >
+        <div className="h-72 w-72 rounded-full bg-[#7546EF]/16 blur-3xl" />
+      </ParallaxLayer>
 
       {/* Lightweight Ambient Particles */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -49,9 +64,9 @@ export function Footer() {
       </div>
 
       <div className="relative mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <ScrollReveal>
+        <Perspective3DReveal direction="flip">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand Column with Animated Logo Reveal */}
+            {/* Brand Column */}
             <div className="lg:col-span-4">
               <motion.a
                 href="#home"
@@ -152,7 +167,7 @@ export function Footer() {
               </ul>
             </div>
           </div>
-        </ScrollReveal>
+        </Perspective3DReveal>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>© 2026 DIGITRIX AI. All Rights Reserved.</p>

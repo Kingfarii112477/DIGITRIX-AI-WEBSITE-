@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, Info } from 'lucide-react';
 import {
@@ -8,19 +9,33 @@ import {
 import {
   AGENCY_EASE,
   CountUpNumber,
+  ParallaxLayer,
+  Perspective3DReveal,
   ScrollReveal,
-  StaggerGroup,
-  StaggerItem,
   TiltCard,
 } from './motion/MotionPrimitives';
 
 export function PricingSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="pricing" className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
+    <section
+      ref={sectionRef}
+      id="pricing"
+      className="relative overflow-hidden bg-white py-20 lg:py-24"
+    >
+      {/* Scroll Parallax Ambient Aura */}
+      <ParallaxLayer
+        targetRef={sectionRef}
+        yRange={[-45, 45]}
+        className="pointer-events-none absolute -left-24 top-32"
+      >
+        <div className="h-80 w-80 rounded-full bg-[#176BFF]/6 blur-3xl" />
+      </ParallaxLayer>
+
+      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <Perspective3DReveal direction="flip" className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-[#176BFF] uppercase">
             Pricing Packages
           </p>
@@ -31,35 +46,36 @@ export function PricingSection() {
             Transparent introductory packages designed for businesses building or
             refreshing their digital presence.
           </p>
-        </ScrollReveal>
+        </Perspective3DReveal>
 
-        <StaggerGroup
-          staggerDelay={0.08}
-          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {PRICING_PACKAGES.map((pkg) => {
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {PRICING_PACKAGES.map((pkg, idx) => {
             const isFeatured = Boolean(pkg.featured);
             const whatsappHref = buildWhatsAppUrl(pkg.whatsappMessage);
 
             return (
-              <StaggerItem key={pkg.id} className="flex">
+              <Perspective3DReveal
+                key={pkg.id}
+                direction="flip"
+                delay={idx * 0.08}
+                className="flex"
+              >
                 <TiltCard
-                  maxTilt={isFeatured ? 4 : 3}
+                  maxTilt={isFeatured ? 6.5 : 4.5}
                   glowColor={
                     isFeatured
-                      ? 'rgba(22, 200, 245, 0.16)'
-                      : 'rgba(23, 107, 255, 0.09)'
+                      ? 'rgba(22, 200, 245, 0.18)'
+                      : 'rgba(23, 107, 255, 0.1)'
                   }
                   className="flex w-full rounded-2xl"
                 >
                   <div
                     className={`relative flex w-full rounded-2xl transition-shadow duration-200 ${
                       isFeatured
-                        ? 'p-[2px] shadow-xl shadow-[#176BFF]/18'
-                        : 'hover:shadow-md hover:shadow-[#071638]/6'
+                        ? 'p-[2px] shadow-xl shadow-[#176BFF]/22'
+                        : 'hover:shadow-lg hover:shadow-[#071638]/6'
                     }`}
                   >
-                    {/* Animated Gradient Border for Featured Growth Package */}
                     {isFeatured && (
                       <div
                         aria-hidden="true"
@@ -69,13 +85,20 @@ export function PricingSection() {
                     )}
 
                     <article
+                      style={{ transformStyle: 'preserve-3d' }}
                       className={`relative flex w-full flex-col justify-between rounded-[15px] p-6 sm:p-7 ${
                         isFeatured
                           ? 'bg-[#071638] text-white'
                           : 'border border-[#E4EAF5] bg-[#F7F9FF] text-[#101B3C]'
                       }`}
                     >
-                      <div>
+                      <div
+                        style={
+                          prefersReduced
+                            ? undefined
+                            : { transform: 'translateZ(18px)' }
+                        }
+                      >
                         <div className="flex items-baseline justify-between gap-3">
                           <h3
                             className={`font-display text-xl font-bold tracking-tight ${
@@ -153,16 +176,23 @@ export function PricingSection() {
                         </ul>
                       </div>
 
-                      <div className="mt-8">
+                      <div
+                        style={
+                          prefersReduced
+                            ? undefined
+                            : { transform: 'translateZ(22px)' }
+                        }
+                        className="mt-8"
+                      >
                         <motion.a
                           href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
                           whileHover={
-                            prefersReduced ? undefined : { scale: 1.015 }
+                            prefersReduced ? undefined : { scale: 1.02 }
                           }
                           whileTap={
-                            prefersReduced ? undefined : { scale: 0.975 }
+                            prefersReduced ? undefined : { scale: 0.97 }
                           }
                           transition={{ duration: 0.16, ease: AGENCY_EASE }}
                           className={`group/btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF] ${
@@ -181,10 +211,10 @@ export function PricingSection() {
                     </article>
                   </div>
                 </TiltCard>
-              </StaggerItem>
+              </Perspective3DReveal>
             );
           })}
-        </StaggerGroup>
+        </div>
 
         {/* Introductory Pricing Disclaimer */}
         <ScrollReveal delay={0.12}>
