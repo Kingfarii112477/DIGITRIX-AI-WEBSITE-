@@ -26,22 +26,33 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden bg-[#071638] text-slate-300"
+      className="relative overflow-hidden bg-[#0B1020] text-slate-300"
     >
+      {/* Extracted Footer Neural Wave Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src={BRAND.footerBackgroundUrl}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-bottom opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1020] via-[#0B1020]/75 to-[#0B1020]/45" />
+      </div>
+
       {/* Scroll-Driven Parallax Ambient Lighting */}
       <ParallaxLayer
         targetRef={footerRef}
         yRange={[-30, 20]}
         className="pointer-events-none absolute -top-24 left-1/4"
       >
-        <div className="h-72 w-72 rounded-full bg-[#176BFF]/16 blur-3xl" />
+        <div className="h-72 w-72 rounded-full bg-[#4263EB]/14 blur-3xl" />
       </ParallaxLayer>
       <ParallaxLayer
         targetRef={footerRef}
         yRange={[25, -25]}
         className="pointer-events-none absolute -bottom-24 right-12"
       >
-        <div className="h-72 w-72 rounded-full bg-[#7546EF]/16 blur-3xl" />
+        <div className="h-72 w-72 rounded-full bg-[#7546EF]/14 blur-3xl" />
       </ParallaxLayer>
 
       {/* Lightweight Ambient Particles */}

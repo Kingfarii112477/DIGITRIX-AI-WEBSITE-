@@ -10,7 +10,10 @@ export const BRAND = {
   location: 'Quetta, Balochistan, Pakistan',
   shortLocation: 'Quetta, Pakistan',
   logoUrl: '/assets/aistudio/file_0000000008308211a0d9bb5315d6a896_1199d0e4.png',
-  heroVisualUrl: '/src/assets/images/hero_ai_technology_1797307361401.jpg',
+  heroVisualUrl: '/assets/visuals/hero-neural-network.webp',
+  aboutVisualUrl: '/assets/visuals/about-digital-intelligence-core.webp',
+  whyChooseVisualUrl: '/assets/visuals/why-choose-key-advantages.webp',
+  footerBackgroundUrl: '/assets/visuals/footer-neural-background.webp',
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -38,14 +41,38 @@ export interface ServiceItem {
   shortTitle: string;
   description: string;
   deliverables: string[];
-  iconKey: 'palette' | 'video' | 'globe' | 'share' | 'cpu';
+  iconKey: 'bot' | 'palette' | 'video' | 'globe' | 'share' | 'cpu';
+  imageUrl: string;
+  imageAlt: string;
   whatsappMessage: string;
 }
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'graphic-design',
+    id: 'ai-automation',
     number: '01',
+    title: 'AI Automation',
+    shortTitle: 'AI Automation',
+    description:
+      'Streamlined AI-powered workflow automation and smart inquiry pipelines engineered to eliminate repetitive manual tasks.',
+    deliverables: [
+      'Workflow Automation',
+      'AI Inquiry Routing',
+      'Automated Content Pipelines',
+      'Process Optimization',
+      'Smart Task Assistants',
+      'Operational Efficiency',
+    ],
+    iconKey: 'bot',
+    imageUrl: '/assets/visuals/service-ai-automation.webp',
+    imageAlt:
+      '3D polygonal glass AI brain connected to curved holographic automation panels on deep navy',
+    whatsappMessage:
+      'Hello DIGITRIX AI, I would like to inquire about your AI Automation service.',
+  },
+  {
+    id: 'graphic-design',
+    number: '02',
     title: 'Graphic Design & Branding',
     shortTitle: 'Graphic Design',
     description:
@@ -59,12 +86,15 @@ export const SERVICES: ServiceItem[] = [
       'Marketing Banners',
     ],
     iconKey: 'palette',
+    imageUrl: '/assets/visuals/service-graphic-design.webp',
+    imageAlt:
+      '3D brand layout grid boards, wireframes, and color swatches framed by glowing blue and purple orbital trails',
     whatsappMessage:
       'Hello DIGITRIX AI, I would like to inquire about your Graphic Design & Branding service.',
   },
   {
     id: 'ai-video',
-    number: '02',
+    number: '03',
     title: 'AI Video Production',
     shortTitle: 'AI Video Production',
     description:
@@ -78,12 +108,15 @@ export const SERVICES: ServiceItem[] = [
       'Short-Form Content',
     ],
     iconKey: 'video',
+    imageUrl: '/assets/visuals/service-ai-video.webp',
+    imageAlt:
+      '3D glass cinema lens surrounded by floating film frames and audio waveforms on a dark navy backdrop',
     whatsappMessage:
       'Hello DIGITRIX AI, I would like to inquire about your AI Video Production service.',
   },
   {
     id: 'website-development',
-    number: '03',
+    number: '04',
     title: 'Website Development',
     shortTitle: 'Website Development',
     description:
@@ -97,12 +130,15 @@ export const SERVICES: ServiceItem[] = [
       'Personal Websites',
     ],
     iconKey: 'globe',
+    imageUrl: '/assets/visuals/service-web-development.webp',
+    imageAlt:
+      '3D responsive desktop, tablet, and smartphone UI screens orbiting in luminous blue and purple trails',
     whatsappMessage:
       'Hello DIGITRIX AI, I would like to inquire about your Website Development service.',
   },
   {
     id: 'social-media',
-    number: '04',
+    number: '05',
     title: 'Social Media Management',
     shortTitle: 'Social Media Management',
     description:
@@ -116,24 +152,30 @@ export const SERVICES: ServiceItem[] = [
       'Promotional Content',
     ],
     iconKey: 'share',
+    imageUrl: '/assets/visuals/service-social-media.webp',
+    imageAlt:
+      '3D smartphone feed surrounded by floating social media engagement metrics and analytics charts',
     whatsappMessage:
       'Hello DIGITRIX AI, I would like to inquire about your Social Media Management service.',
   },
   {
     id: 'ai-solutions',
-    number: '05',
+    number: '06',
     title: 'AI-Powered Business Solutions',
     shortTitle: 'AI Business Solutions',
     description:
-      'Practical AI-assisted content systems and workflow tools designed to streamline daily operations and improve team productivity.',
+      'Practical AI-assisted content systems and digital intelligence tools designed to streamline daily operations and improve team productivity.',
     deliverables: [
       'AI-Assisted Content Creation',
-      'Business Workflow Automation',
+      'Business Workflow Systems',
       'Digital Productivity Solutions',
       'Intelligent Business Workflows',
       'Custom AI-Assisted Solutions',
     ],
     iconKey: 'cpu',
+    imageUrl: '/assets/visuals/hero-orbital-core.webp',
+    imageAlt:
+      '3D glowing wireframe digital core with floating glass interface planes and luminous orbital rings',
     whatsappMessage:
       'Hello DIGITRIX AI, I would like to inquire about your AI-Powered Business Solutions.',
   },

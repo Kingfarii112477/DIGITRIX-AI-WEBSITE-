@@ -66,10 +66,10 @@ export function Navbar() {
       initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: prefersReduced ? 0 : 0.55, ease: AGENCY_EASE }}
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#071638]/92 text-white shadow-lg shadow-[#071638]/12 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent text-[#071638]'
+          ? 'border-b border-white/10 bg-[#0B1020]/92 text-white shadow-lg shadow-[#0B1020]/25 backdrop-blur-md'
+          : 'border-b border-transparent bg-gradient-to-b from-[#0B1020]/80 to-transparent text-white'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
@@ -79,24 +79,16 @@ export function Navbar() {
           whileHover={prefersReduced ? undefined : { scale: 1.02 }}
           whileTap={prefersReduced ? undefined : { scale: 0.98 }}
           transition={{ duration: 0.18, ease: AGENCY_EASE }}
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176BFF]"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE]"
         >
-          <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg p-1 transition-colors duration-300 ${
-              scrolled ? 'bg-white shadow-xs' : 'bg-white/90 ring-1 ring-[#E4EAF5]'
-            }`}
-          >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-xs ring-1 ring-white/20">
             <img
               src={BRAND.logoUrl}
               alt="DIGITRIX AI Logo"
               className="h-full w-full object-contain"
             />
           </span>
-          <span
-            className={`font-display text-lg font-bold tracking-tight whitespace-nowrap transition-colors duration-300 ${
-              scrolled ? 'text-white' : 'text-[#071638]'
-            }`}
-          >
+          <span className="font-display text-lg font-bold tracking-tight whitespace-nowrap text-white">
             {BRAND.name}
           </span>
         </motion.a>
@@ -112,14 +104,8 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`group relative py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176BFF] ${
-                  scrolled
-                    ? isActive
-                      ? 'text-white'
-                      : 'text-slate-300 hover:text-white'
-                    : isActive
-                      ? 'text-[#071638]'
-                      : 'text-[#64708A] hover:text-[#071638]'
+                className={`group relative py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE] ${
+                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -128,16 +114,12 @@ export function Navbar() {
                     layoutId="navbar-active-underline"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full ${
-                      scrolled ? 'bg-[#16C8F5]' : 'bg-[#176BFF]'
-                    }`}
+                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#22D3EE]"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-200 group-hover:scale-x-100 ${
-                      scrolled ? 'bg-[#16C8F5]/70' : 'bg-[#176BFF]/70'
-                    }`}
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-[#22D3EE]/75 transition-transform duration-200 group-hover:scale-x-100"
                   />
                 )}
               </a>
@@ -155,7 +137,7 @@ export function Navbar() {
               whileHover={prefersReduced ? undefined : { scale: 1.03 }}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               transition={{ duration: 0.16, ease: AGENCY_EASE }}
-              className="brand-gradient inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#176BFF]/25 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF]"
+              className="brand-gradient inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#4263EB]/30 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
             >
               <span>Get Started</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -170,11 +152,7 @@ export function Navbar() {
             aria-expanded={isMobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setIsMobileOpen((prev) => !prev)}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176BFF] lg:hidden ${
-              scrolled
-                ? 'border-white/15 bg-white/10 text-white hover:bg-white/15'
-                : 'border-[#E4EAF5] bg-white text-[#071638] hover:bg-[#F7F9FF]'
-            }`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] lg:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isMobileOpen ? (
@@ -216,11 +194,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: AGENCY_EASE }}
-            className={`border-t px-4 pb-6 pt-3 shadow-xl lg:hidden ${
-              scrolled
-                ? 'border-white/10 bg-[#071638] text-white'
-                : 'border-[#E4EAF5] bg-white text-[#101B3C]'
-            }`}
+            className="border-t border-white/10 bg-[#0B1020]/96 px-4 pb-6 pt-3 text-white shadow-xl backdrop-blur-md lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((link, index) => {
@@ -238,13 +212,9 @@ export function Navbar() {
                     }}
                     onClick={() => setIsMobileOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-base font-medium transition-colors ${
-                      scrolled
-                        ? isActive
-                          ? 'bg-white/10 text-[#16C8F5]'
-                          : 'text-slate-200 hover:bg-white/5 hover:text-white'
-                        : isActive
-                          ? 'bg-[#F7F9FF] text-[#176BFF]'
-                          : 'text-[#101B3C] hover:bg-[#F7F9FF] hover:text-[#176BFF]'
+                      isActive
+                        ? 'bg-white/10 text-[#22D3EE]'
+                        : 'text-slate-200 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -252,11 +222,7 @@ export function Navbar() {
                 );
               })}
             </nav>
-            <div
-              className={`mt-4 border-t pt-4 ${
-                scrolled ? 'border-white/10' : 'border-[#E4EAF5]'
-              }`}
-            >
+            <div className="mt-4 border-t border-white/10 pt-4">
               <a
                 href={getStartedUrl}
                 target="_blank"

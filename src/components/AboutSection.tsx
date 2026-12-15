@@ -1,16 +1,12 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
-import {
-  BRAND,
-  PRICING_PACKAGES,
-  SERVICES,
-  WHY_CHOOSE_ITEMS,
-  buildWhatsAppUrl,
-} from '../data/agencyData';
+import { BRAND, PRICING_PACKAGES, SERVICES, WHY_CHOOSE_ITEMS, buildWhatsAppUrl } from '../data/agencyData';
+import { ImageWithFallback } from './ImageWithFallback';
 import {
   AGENCY_EASE,
   CountUpNumber,
+  DepthImageReveal,
   ParallaxLayer,
   Perspective3DReveal,
   StaggerGroup,
@@ -132,7 +128,7 @@ export function AboutSection() {
             </StaggerGroup>
           </div>
 
-          {/* Founder & CEO Executive Profile Card with 3D Side Reveal & Parallax Depth */}
+          {/* Right Column: Digital Intelligence Core Visual + Founder & CEO Executive Card */}
           <Perspective3DReveal
             direction="right"
             delay={0.12}
@@ -145,24 +141,29 @@ export function AboutSection() {
             >
               <div
                 style={{ transformStyle: 'preserve-3d' }}
-                className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-7 shadow-xs transition-shadow duration-200 hover:shadow-lg hover:shadow-[#071638]/6 sm:p-8"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-5 shadow-xs transition-shadow duration-200 hover:shadow-lg hover:shadow-[#071638]/6 sm:p-6"
               >
-                <ParallaxLayer
-                  targetRef={sectionRef}
-                  yRange={[20, -20]}
-                  rotateRange={[-8, 12]}
-                  className="pointer-events-none absolute -right-10 -top-10"
-                >
-                  <div className="h-40 w-40 rounded-full border border-[#176BFF]/20 bg-gradient-to-br from-[#176BFF]/8 to-[#7546EF]/8" />
-                </ParallaxLayer>
-
                 <div
                   style={
                     prefersReduced ? undefined : { transform: 'translateZ(18px)' }
                   }
                   className="relative"
                 >
-                  <div className="flex items-center justify-between gap-4 border-b border-[#E4EAF5] pb-6">
+                  {/* Official About Visual: Digital Intelligence Core */}
+                  <DepthImageReveal
+                    delay={0.14}
+                    className="mb-6 aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020] shadow-sm"
+                  >
+                    <ImageWithFallback
+                      src={BRAND.aboutVisualUrl}
+                      alt="3D faceted glass Digital Intelligence Core encircled by luminous orbital rings and UI planes"
+                      fallbackTitle="DIGITRIX AI Digital Intelligence Core"
+                      lazy={true}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </DepthImageReveal>
+
+                  <div className="flex items-center justify-between gap-4 border-b border-[#E4EAF5] pb-5">
                     <div className="flex items-center gap-4">
                       <motion.div
                         initial={
@@ -173,7 +174,7 @@ export function AboutSection() {
                         whileInView={{ scale: 1, rotateY: 0, opacity: 1 }}
                         viewport={{ once: true, amount: 0.4 }}
                         transition={{ duration: 0.58, ease: AGENCY_EASE }}
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#E4EAF5] bg-white p-2.5 shadow-xs"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#E4EAF5] bg-white p-2 shadow-xs"
                       >
                         <img
                           src={BRAND.logoUrl}
@@ -195,7 +196,7 @@ export function AboutSection() {
                     </div>
                   </div>
 
-                  <div className="mt-6 space-y-3.5 text-sm text-[#64708A]">
+                  <div className="mt-5 space-y-3 text-sm text-[#64708A]">
                     <div className="flex items-center gap-3">
                       <MapPin
                         className="h-4 w-4 shrink-0 text-[#0A2C75]"
@@ -222,7 +223,7 @@ export function AboutSection() {
                   style={
                     prefersReduced ? undefined : { transform: 'translateZ(20px)' }
                   }
-                  className="relative mt-8 border-t border-[#E4EAF5] pt-6"
+                  className="relative mt-6 border-t border-[#E4EAF5] pt-5"
                 >
                   <motion.a
                     href={founderWhatsAppUrl}

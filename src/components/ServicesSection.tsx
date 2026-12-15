@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
+  Bot,
   Check,
   Cpu,
   Globe,
@@ -10,6 +11,7 @@ import {
   Video,
 } from 'lucide-react';
 import { SERVICES, type ServiceItem, buildWhatsAppUrl } from '../data/agencyData';
+import { ImageWithFallback } from './ImageWithFallback';
 import {
   AGENCY_EASE,
   ParallaxLayer,
@@ -20,6 +22,8 @@ import {
 function ServiceIcon({ iconKey }: { iconKey: ServiceItem['iconKey'] }) {
   const iconClass = 'h-5 w-5';
   switch (iconKey) {
+    case 'bot':
+      return <Bot className={iconClass} aria-hidden="true" />;
     case 'palette':
       return <Palette className={iconClass} aria-hidden="true" />;
     case 'video':
@@ -68,50 +72,66 @@ export function ServicesSection() {
             Digital Capabilities Built for Real Business Growth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#64708A]">
-            From brand identity and AI-assisted video production to responsive
-            websites and business workflows, every service is structured for
-            clarity and measurable execution.
+            From AI automation and brand identity to video production and
+            responsive websites, every service is structured for clarity and
+            measurable execution.
           </p>
         </Perspective3DReveal>
 
-        {/* Choreographed 3D Perspective Reveal Bento Grid */}
-        <div className="mt-12 grid gap-6 md:grid-cols-6">
+        {/* Uniform 3x2 Desktop / 2x3 Tablet Grid with Consistent 16:9 Visual Containers */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service, index) => {
-            const isTopRow = index < 2;
-            const colSpanClass = isTopRow ? 'md:col-span-3' : 'md:col-span-2';
             const revealDirection =
-              index === 0 ? 'left' : index === 1 ? 'right' : 'flip';
+              index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'flip';
             const whatsappHref = buildWhatsAppUrl(service.whatsappMessage);
 
             return (
               <Perspective3DReveal
                 key={service.id}
                 direction={revealDirection}
-                delay={index * 0.08}
-                className={`flex ${colSpanClass}`}
+                delay={index * 0.06}
+                className="flex"
               >
                 <TiltCard
-                  maxTilt={6}
+                  maxTilt={5}
                   glowColor="rgba(23, 107, 255, 0.14)"
                   className="flex w-full rounded-2xl"
                 >
                   <article
                     style={{ transformStyle: 'preserve-3d' }}
-                    className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white p-6 transition-all duration-200 hover:border-[#176BFF]/55 hover:shadow-xl hover:shadow-[#176BFF]/10 sm:p-7"
+                    className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-white p-5 transition-all duration-200 hover:border-[#176BFF]/55 hover:shadow-xl hover:shadow-[#176BFF]/10 sm:p-6"
                   >
                     <div
                       aria-hidden="true"
-                      className="brand-gradient pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                      className="brand-gradient pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
                     />
 
                     <div
                       style={
                         prefersReduced
                           ? undefined
-                          : { transform: 'translateZ(18px)' }
+                          : { transform: 'translateZ(16px)' }
                       }
                     >
-                      <div className="flex items-center justify-between gap-4">
+                      {/* Consistent 16:9 Official Service Visual */}
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020]">
+                        <ImageWithFallback
+                          src={service.imageUrl}
+                          alt={service.imageAlt}
+                          fallbackTitle={service.title}
+                          lazy={true}
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/50 via-transparent to-transparent"
+                        />
+                        <span className="font-display absolute right-3 top-3 rounded-md border border-white/15 bg-[#0B1020]/80 px-2 py-0.5 text-xs font-bold text-[#22D3EE] backdrop-blur-xs tabular-nums">
+                          {service.number}
+                        </span>
+                      </div>
+
+                      <div className="mt-5 flex items-center gap-3.5">
                         <motion.div
                           whileHover={
                             prefersReduced
@@ -119,24 +139,20 @@ export function ServicesSection() {
                               : { rotate: 8, scale: 1.08 }
                           }
                           transition={{ duration: 0.2, ease: AGENCY_EASE }}
-                          className="brand-gradient-subtle flex h-11 w-11 items-center justify-center rounded-xl text-[#176BFF] transition-colors duration-200 group-hover:bg-[#176BFF] group-hover:text-white"
+                          className="brand-gradient-subtle flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#176BFF] transition-colors duration-200 group-hover:bg-[#176BFF] group-hover:text-white"
                         >
                           <ServiceIcon iconKey={service.iconKey} />
                         </motion.div>
-                        <span className="font-display text-sm font-bold text-[#64708A] tabular-nums">
-                          {service.number}
-                        </span>
+                        <h3 className="font-display text-lg font-bold tracking-tight text-[#071638] sm:text-xl">
+                          {service.title}
+                        </h3>
                       </div>
 
-                      <h3 className="font-display mt-5 text-xl font-bold tracking-tight text-[#071638]">
-                        {service.title}
-                      </h3>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#64708A]">
+                      <p className="mt-3 text-sm leading-relaxed text-[#64708A]">
                         {service.description}
                       </p>
 
-                      <ul className="mt-6 grid grid-cols-1 gap-2 border-t border-[#E4EAF5] pt-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                      <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-[#E4EAF5] pt-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                         {service.deliverables.map((item) => (
                           <li
                             key={item}
@@ -156,9 +172,9 @@ export function ServicesSection() {
                       style={
                         prefersReduced
                           ? undefined
-                          : { transform: 'translateZ(20px)' }
+                          : { transform: 'translateZ(18px)' }
                       }
-                      className="mt-7 border-t border-[#E4EAF5] pt-5"
+                      className="mt-6 border-t border-[#E4EAF5] pt-4"
                     >
                       <motion.a
                         href={whatsappHref}
