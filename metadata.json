@@ -1,0 +1,6 @@
+{
+  "name": "DIGITRIX AI",
+  "description": "DIGITRIX AI — AI-Powered Digital Agency. Your Vision. Powered by AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
