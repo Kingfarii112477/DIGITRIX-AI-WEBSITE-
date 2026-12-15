@@ -1,3 +1,13 @@
+import meridianCapitalImg from '../assets/images/portfolio/01-portfolio-meridian-capital.webp';
+import aureliaBrandingImg from '../assets/images/portfolio/02-portfolio-aurelia-branding.webp';
+import nebulaAudioImg from '../assets/images/portfolio/03-portfolio-nebula-audio.webp';
+import nexusTechImg from '../assets/images/portfolio/04-portfolio-nexus-tech.webp';
+import valoireSocialImg from '../assets/images/portfolio/05-portfolio-valoire-social.webp';
+import aiWorkflowImg from '../assets/images/portfolio/06-portfolio-ai-workflow.webp';
+import nexoraTechImg from '../assets/images/portfolio/07-portfolio-nexora-tech.webp';
+import lumoraClinicImg from '../assets/images/portfolio/08-portfolio-lumora-clinic.webp';
+import agronomoBrandImg from '../assets/images/portfolio/09-portfolio-agronomo.webp';
+
 export const BRAND = {
   name: 'DIGITRIX AI',
   tagline: 'Your Vision. Powered by AI.',
@@ -202,115 +212,186 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 
 export interface PortfolioItem {
   id: string;
+  number: string;
   category: Exclude<PortfolioCategory, 'All'>;
   title: string;
   summary: string;
   fullDescription: string;
-  imageUrl?: string;
-  visualType: 'image' | 'brand-specimen';
+  imageUrl: string;
+  imageAlt: string;
   scopeHighlights: string[];
   conceptLabel: string;
 }
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'demo-branding-system',
+    id: 'meridian-capital-identity',
+    number: '01',
     category: 'Branding',
-    title: 'Meridian Architectural Identity System',
+    title: 'Meridian Capital — Corporate Identity System',
     summary:
-      'Demonstration brand architecture showcasing geometric typography, disciplined color tokens, and corporate visual guidelines.',
+      'Premium corporate identity showcasing executive stationery, branded folders, business cards, envelopes and refined visual consistency.',
     fullDescription:
-      'A demonstration branding framework illustrating how DIGITRIX AI structures logos, type scales, corporate color systems, and visual consistency across print and digital touchpoints.',
-    visualType: 'brand-specimen',
+      'A comprehensive executive corporate identity concept developed for Meridian Capital, unifying embossed navy folders, tailored letterheads, silver-foil notebooks, annual review publications, and dual-tone business cards under one disciplined stationery architecture.',
+    imageUrl: meridianCapitalImg,
+    imageAlt:
+      'Meridian Capital corporate identity flat-lay featuring navy presentation folder, embossed letterhead, envelopes, annual review book, and business cards',
     scopeHighlights: [
-      'Primary Logo & Grid Construction',
-      'Typography & Color Specification',
-      'Corporate Stationery Direction',
+      'Geometric Crest Monogram & Wordmark',
+      'Executive Stationery & Folder Suite',
+      'Annual Review Cover & Print Finish Direction',
     ],
     conceptLabel: 'Demonstration Concept',
   },
   {
-    id: 'demo-graphic-collateral',
-    category: 'Graphic Design',
-    title: 'Executive Stationery & Print Collateral',
+    id: 'aurelia-architecture-identity',
+    number: '02',
+    category: 'Branding',
+    title: 'Aurelia — Architecture & Resorts Identity',
     summary:
-      'Demonstration print suite featuring embossed business cards, presentation folders, and unified marketing stationery.',
+      'Elegant architectural brand identity featuring premium stationery, brand guidelines, geometric visual elements and refined luxury aesthetics.',
     fullDescription:
-      'A demonstration graphic design showcase highlighting clean tactile print layouts, balanced typography, and cohesive corporate stationery designed for modern businesses.',
-    imageUrl: '/src/assets/images/portfolio_graphic_design_1797307362047.jpg',
-    visualType: 'image',
+      'A refined luxury hospitality and architectural identity concept for Aurelia Architecture & Resorts, pairing deep forest-green embossed textures and warm gold foil detailing with bespoke geometric pattern envelopes, hardcover brand guidelines, and portfolio monographs.',
+    imageUrl: aureliaBrandingImg,
+    imageAlt:
+      'Aurelia Architecture and Resorts luxury brand identity suite in forest green and ivory with gold geometric foil detailing and hardcover brand guidelines',
     scopeHighlights: [
-      'Business Card & Letterhead Suite',
-      'Brand Guidelines Booklet Layout',
-      'Print-Ready Production Files',
+      'Architectural Monogram & Foil Detailing',
+      'Hardcover Brand Guidelines & Portfolio Book',
+      'Custom Geometric Envelope Lining System',
     ],
     conceptLabel: 'Demonstration Concept',
   },
   {
-    id: 'demo-ai-video-commercial',
+    id: 'nebula-audio-commercial',
+    number: '03',
     category: 'AI Video Production',
-    title: 'Product Commercial & Reel Direction',
+    title: 'Nebula Audio — Cinematic Product Commercial',
     summary:
-      'Demonstration commercial video concept combining AI-assisted storyboarding, product lighting direction, and crisp editing.',
+      'AI-assisted commercial production concept featuring luxury headphone product visuals, cinematic storyboarding, lighting direction and editing presentation.',
     fullDescription:
-      'A demonstration AI video production concept designed for product launches and short-form social reels, built to communicate brand value clearly in seconds.',
-    imageUrl: '/src/assets/images/portfolio_ai_video_1797307361698.jpg',
-    visualType: 'image',
+      'An AI-assisted commercial film concept for Nebula Audio wireless headphones, mapping a complete 5-beat cinematic storyboard—from atmospheric skyline openers and macro metallic detail to acoustic wave exploration, multi-track editing, and studio color grading.',
+    imageUrl: nebulaAudioImg,
+    imageAlt:
+      'Nebula Audio cinematic commercial board presenting 3D luxury wireless headphones, 5-scene storyboard panels, and multi-track color grade editing timeline',
     scopeHighlights: [
-      'Concept Scripting & Storyboard',
-      'AI-Assisted Visual Sequences',
-      'Vertical & Widescreen Cuts',
+      '5-Scene Cinematic Storyboard Direction',
+      '3D Product Reveal & Lighting Composition',
+      'Multi-Track Edit & Color Grade Timeline',
     ],
     conceptLabel: 'Demonstration Concept',
   },
   {
-    id: 'demo-web-platform',
+    id: 'nexus-tech-website',
+    number: '04',
     category: 'Website Development',
-    title: 'Corporate Technology Web Presence',
+    title: 'Nexus Tech — Corporate Technology Website',
     summary:
-      'Demonstration responsive business website structured for clear service presentation, fast loading, and direct WhatsApp lead flow.',
+      'Responsive corporate website concept presented across desktop, tablet and mobile devices, demonstrating modern UI/UX and professional web engineering.',
     fullDescription:
-      'A demonstration website development concept featuring modern information architecture, mobile-first responsiveness, clean visual hierarchy, and streamlined customer inquiry paths.',
-    imageUrl: '/src/assets/images/portfolio_web_development_1797307362058.jpg',
-    visualType: 'image',
+      'A multi-viewport enterprise technology web engineering concept for Nexus Tech, built to deliver razor-sharp information hierarchy, interactive intelligence previews, clear enterprise service tiers, and seamless responsive adaptation across desktop displays, tablets, and mobile screens.',
+    imageUrl: nexusTechImg,
+    imageAlt:
+      'Nexus Tech responsive enterprise intelligence website concept displayed simultaneously on a desktop monitor, tablet, and smartphone',
     scopeHighlights: [
-      'Responsive Desktop & Mobile UI',
-      'Service & Catalogue Structure',
-      'WhatsApp Lead Integration',
+      'Desktop, Tablet & Mobile Responsive Grid',
+      'Enterprise Hero & Core Services Architecture',
+      'Conversion-Focused Demo & Exploration CTAs',
     ],
     conceptLabel: 'Demonstration Concept',
   },
   {
-    id: 'demo-social-campaign',
+    id: 'valoire-social-campaign',
+    number: '05',
     category: 'Social Media',
-    title: 'Cohesive Multi-Platform Feed System',
+    title: 'Valoire — Multi-Platform Campaign System',
     summary:
-      'Demonstration social media grid and editorial campaign system tailored for Facebook and Instagram brand consistency.',
+      'Coordinated social media campaign showcasing Instagram feed design, stories, promotional graphics and consistent editorial branding.',
     fullDescription:
-      'A demonstration social media management concept illustrating structured monthly post grids, harmonious photography framing, and clean promotional templates.',
-    imageUrl: '/src/assets/images/portfolio_social_media_1797307363427.jpg',
-    visualType: 'image',
+      'A structured multi-channel social campaign board for Valoire Maison de Vie, coordinating a 9-post editorial Instagram grid, vertical story launch teasers, product drop announcements, and wide-format Facebook promotional banners under cohesive luxury art direction.',
+    imageUrl: valoireSocialImg,
+    imageAlt:
+      'Valoire Maison de Vie multi-platform social media campaign system featuring a 9-post Instagram grid, vertical stories, and Facebook promotional banners',
     scopeHighlights: [
-      'Monthly Content Calendar Grid',
-      'Carousel & Reel Cover Templates',
-      'Structured Captions & Hashtags',
+      'Curated 9-Post Editorial Instagram Grid',
+      'Vertical Story Sequences & Pre-Order Teasers',
+      'Cross-Platform Facebook Promotional Banners',
     ],
     conceptLabel: 'Demonstration Concept',
   },
   {
-    id: 'demo-ai-workflow',
+    id: 'ai-business-workflow-architecture',
+    number: '06',
     category: 'Digital Solutions',
     title: 'AI-Assisted Business Workflow Architecture',
     summary:
-      'Demonstration intelligent workflow blueprint connecting content drafting, inquiry routing, and digital productivity tools.',
+      'Intelligent business workflow concept connecting customer inquiry management, AI content drafting, lead routing, task management and business analytics.',
     fullDescription:
-      'A demonstration digital solutions concept showing how businesses can adopt practical AI-assisted workflows to organize inquiries, draft communications, and reduce repetitive manual work.',
-    imageUrl: '/src/assets/images/portfolio_digital_solutions_1797307362376.jpg',
-    visualType: 'image',
+      'An end-to-end digital solutions system blueprint demonstrating how a central AI orchestration layer connects multi-channel inquiry classification, tone-calibrated email response drafting, automated lead scoring, team task queues, and executive ROI analytics.',
+    imageUrl: aiWorkflowImg,
+    imageAlt:
+      'AI-Assisted Business Automation Workflow architecture diagram connecting customer inquiry management, content drafting, lead routing, task management, and analytics',
     scopeHighlights: [
-      'Inquiry & Content Workflow Mapping',
-      'AI-Assisted Drafting Pipelines',
-      'Team Productivity Setup',
+      'Multi-Channel Inquiry Intake & Classification',
+      'AI Content Drafting & Dynamic Lead Routing',
+      'Automated Task Queues & Analytics Dashboards',
+    ],
+    conceptLabel: 'Demonstration Concept',
+  },
+  {
+    id: 'nexora-tech-identity',
+    number: '07',
+    category: 'Branding',
+    title: 'Nexora Tech — Technology Brand Identity',
+    summary:
+      'Complete technology identity presentation featuring logo applications, app icon suite, branded apparel, event banners, executive stationery and packaging.',
+    fullDescription:
+      'A full-spectrum technology brand rollout concept for Nexora Tech, illustrating how a sharp geometric teal-and-navy symbol scales cleanly across mobile app icons, team hoodies and caps, exhibition feather banners, executive cards, notebooks, and rigid gift packaging.',
+    imageUrl: nexoraTechImg,
+    imageAlt:
+      'Nexora Tech complete technology brand identity board showing geometric N monogram, app icons, hoodie, cap, banners, business cards, notebook, and packaging box',
+    scopeHighlights: [
+      'Geometric Mark & Multi-Surface App Icons',
+      'Branded Merchandise & Event Display Banners',
+      'Corporate Stationery & Rigid Box Packaging',
+    ],
+    conceptLabel: 'Demonstration Concept',
+  },
+  {
+    id: 'lumora-clinic-guidelines',
+    number: '08',
+    category: 'Branding',
+    title: 'Lumora Clinic — Healthcare Brand Guidelines',
+    summary:
+      'Healthcare identity concept featuring symbolic logo construction, clear-space specifications, logo variations, typography and brand color palette.',
+    fullDescription:
+      'A clinical brand guidelines specification concept for Lumora Clinic, defining the symbolism behind its caring mark, mathematical grid geometry, strict clear-space proportions, dark and light lockup rules, Montserrat/Poppins typographic pairings, and soothing teal-slate palette.',
+    imageUrl: lumoraClinicImg,
+    imageAlt:
+      'Lumora Clinic healthcare brand guidelines sheet showing symbol construction, grid proportions, 100px clear-space rules, typography, and teal-slate color tokens',
+    scopeHighlights: [
+      'Symbolic Mark & Proportion Grid Spec',
+      'Clear-Space Rules & Color Lockup Variants',
+      'Clinical Typography & Hex Palette System',
+    ],
+    conceptLabel: 'Demonstration Concept',
+  },
+  {
+    id: 'agronomo-brand-identity',
+    number: '09',
+    category: 'Branding',
+    title: 'Agronomo — Agribusiness Brand Identity',
+    summary:
+      'Agricultural brand identity showcasing botanical monogram construction, typography, color tokens, digital applications, business cards and staff ID badges.',
+    fullDescription:
+      'A grounded agribusiness identity concept for Agronomo, combining a custom leaf-integrated A monogram grid with vibrant emerald and lime color tokens, web dashboard lockups, mobile app icon treatment, business cards, and field staff ID lanyards.',
+    imageUrl: agronomoBrandImg,
+    imageAlt:
+      'Agronomo agribusiness brand identity system displaying botanical A logo grid, typography, green color tokens, laptop lockup, business card, and staff ID badges',
+    scopeHighlights: [
+      'Botanical A-Leaf Monogram Grid System',
+      'Digital App Icon & Web Header Applications',
+      'Field Staff ID Badges & Corporate Cards',
     ],
     conceptLabel: 'Demonstration Concept',
   },
