@@ -1,8 +1,7 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { BRAND, PRICING_PACKAGES, SERVICES, WHY_CHOOSE_ITEMS, buildWhatsAppUrl } from '../data/agencyData';
-import { ImageWithFallback } from './ImageWithFallback';
 import {
   AGENCY_EASE,
   CountUpNumber,
@@ -16,10 +15,35 @@ import {
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReduced = useReducedMotion();
+
   const founderWhatsAppUrl = buildWhatsAppUrl(
     'Hello Muhammad Farooq, I would like to connect regarding DIGITRIX AI digital services.'
   );
+
+  useEffect(() => {
+    const container = videoContainerRef.current;
+    const video = videoRef.current;
+    if (!container || !video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          if (!prefersReduced) {
+            video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.25, 0.5] }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
 
   return (
     <section
@@ -149,19 +173,26 @@ export function AboutSection() {
                   }
                   className="relative"
                 >
-                  {/* Official About Visual: Digital Intelligence Core */}
-                  <DepthImageReveal
-                    delay={0.14}
-                    className="mb-6 aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020] shadow-sm"
-                  >
-                    <ImageWithFallback
-                      src={BRAND.aboutVisualUrl}
-                      alt="3D faceted glass Digital Intelligence Core encircled by luminous orbital rings and UI planes"
-                      fallbackTitle="DIGITRIX AI Digital Intelligence Core"
-                      lazy={true}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </DepthImageReveal>
+                  {/* Official DIGITRIX AI Brand Animation Video */}
+                  <div ref={videoContainerRef}>
+                    <DepthImageReveal
+                      delay={0.14}
+                      className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020] shadow-sm"
+                    >
+                      <video
+                        ref={videoRef}
+                        src={BRAND.aboutVideoUrl}
+                        poster={BRAND.aboutVideoPosterUrl}
+                        autoPlay={!prefersReduced}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label="DIGITRIX AI brand animation showcasing official logo, tagline Your Vision. Powered by AI., and core digital services"
+                        className="h-full w-full object-contain"
+                      />
+                    </DepthImageReveal>
+                  </div>
 
                   <div className="flex items-center justify-between gap-4 border-b border-[#E4EAF5] pb-5">
                     <div className="flex items-center gap-4">

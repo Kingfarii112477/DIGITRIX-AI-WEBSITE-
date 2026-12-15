@@ -21,7 +21,8 @@ export const BRAND = {
   shortLocation: 'Quetta, Pakistan',
   logoUrl: '/assets/aistudio/file_0000000008308211a0d9bb5315d6a896_1199d0e4.png',
   heroVisualUrl: '/assets/visuals/hero-neural-network.webp',
-  aboutVisualUrl: '/assets/visuals/about-digital-intelligence-core.webp',
+  aboutVideoUrl: '/assets/videos/digitrix-about-intro.mp4',
+  aboutVideoPosterUrl: '/assets/videos/digitrix-about-intro-poster.webp',
   whyChooseVisualUrl: '/assets/visuals/why-choose-key-advantages.webp',
   footerBackgroundUrl: '/assets/visuals/footer-neural-background.webp',
 } as const;
