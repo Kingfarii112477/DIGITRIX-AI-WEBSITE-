@@ -5,7 +5,6 @@ import { BRAND, PRICING_PACKAGES, SERVICES, WHY_CHOOSE_ITEMS, buildWhatsAppUrl }
 import {
   AGENCY_EASE,
   CountUpNumber,
-  DepthImageReveal,
   ParallaxLayer,
   Perspective3DReveal,
   StaggerGroup,
@@ -28,22 +27,45 @@ export function AboutSection() {
     const video = videoRef.current;
     if (!container || !video) return;
 
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    const tryPlay = () => {
+      video.muted = true;
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    tryPlay();
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-          if (!prefersReduced) {
-            video.play().catch(() => {});
-          }
+        if (entry.isIntersecting) {
+          tryPlay();
         } else if (!video.paused) {
           video.pause();
         }
       },
-      { threshold: [0, 0.25, 0.5] }
+      { threshold: 0.1 }
     );
 
     observer.observe(container);
-    return () => observer.disconnect();
-  }, [prefersReduced]);
+    video.addEventListener('loadeddata', tryPlay);
+    video.addEventListener('canplay', tryPlay);
+    window.addEventListener('touchstart', tryPlay, { passive: true, once: true });
+    window.addEventListener('pointerdown', tryPlay, { passive: true, once: true });
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('loadeddata', tryPlay);
+      video.removeEventListener('canplay', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('pointerdown', tryPlay);
+    };
+  }, []);
 
   return (
     <section
@@ -163,35 +185,26 @@ export function AboutSection() {
               glowColor="rgba(117, 70, 239, 0.14)"
               className="h-full rounded-2xl"
             >
-              <div
-                style={{ transformStyle: 'preserve-3d' }}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-5 shadow-xs transition-shadow duration-200 hover:shadow-lg hover:shadow-[#071638]/6 sm:p-6"
-              >
-                <div
-                  style={
-                    prefersReduced ? undefined : { transform: 'translateZ(18px)' }
-                  }
-                  className="relative"
-                >
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EAF5] bg-[#F7F9FF] p-5 shadow-xs transition-shadow duration-200 hover:shadow-lg hover:shadow-[#071638]/6 sm:p-6">
+                <div className="relative">
                   {/* Official DIGITRIX AI Brand Animation Video */}
-                  <div ref={videoContainerRef}>
-                    <DepthImageReveal
-                      delay={0.14}
-                      className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020] shadow-sm"
+                  <div
+                    ref={videoContainerRef}
+                    className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl border border-[#1E293B]/60 bg-[#0B1020] shadow-sm"
+                  >
+                    <video
+                      ref={videoRef}
+                      poster={BRAND.aboutVideoPosterUrl}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      aria-label="DIGITRIX AI brand animation showcasing official logo, tagline Your Vision. Powered by AI., and core digital services"
+                      className="h-full w-full object-contain"
                     >
-                      <video
-                        ref={videoRef}
-                        src={BRAND.aboutVideoUrl}
-                        poster={BRAND.aboutVideoPosterUrl}
-                        autoPlay={!prefersReduced}
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-label="DIGITRIX AI brand animation showcasing official logo, tagline Your Vision. Powered by AI., and core digital services"
-                        className="h-full w-full object-contain"
-                      />
-                    </DepthImageReveal>
+                      <source src={BRAND.aboutVideoUrl} type="video/mp4" />
+                    </video>
                   </div>
 
                   <div className="flex items-center justify-between gap-4 border-b border-[#E4EAF5] pb-5">
